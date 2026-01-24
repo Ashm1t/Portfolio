@@ -1,0 +1,50 @@
+Ashmit Pandey
++917905144058|ashmit44944@gmail.com |LinkedIn |GitHub |ashm1t.github.io
+Education and Certification
+Ajay Kumar Garg Engineering CollegeGhaziabad, UP
+Bachelor of Technology in Computer Science and Information Technology Oct. 2021 – July 2025
+City Montessori SchoolLucknow, UP
+ISC Board Grad-2021
+Google Data Analytics Professional CertificateCoursera
+Credential ID: CRHDUR V3CXUD —Data Analysis, SQL, Visualization
+Skills
+Generative AI: LLMs (Llama 3, GPT-4), RAG Pipelines, LangChain, Transformers, Fine-tuning, Multimodal
+Analytics & Growth:SQL,Google Data Analytics, A/B Testing, User Journey Mapping, KPI Tracking
+Languages & Backend: Python, Node.js, Java, Dart, SQL, Flask, FastAPI, REST APIs
+Frameworks & Tools: PyTorch, TensorFlow, React, Docker, Kubernetes, Git, Flutter (Product Logic)
+Soft Skills: Cross-functional Collaboration, Analytical Rigor, Stakeholder Management, Truth Seeking
+Experience
+Generative AI Engineer (Growth Focus)April 2025 – Jan 2026
+G-Net Solutions Bangalore
+• Conducteddata analyticson in-house datasets to identify key factors affecting user retention, generating insights
+that drove a15% growthin daily active usage.
+• Architected RAG pipelines handling500+ daily requests, using comparative analysis of model outputs to subtly
+refine prompts and reduce hallucinations.
+• Collaborated cross-functionally to deploy scalable microservices, ensuringuser-centricperformance for global domain
+workflows.
+• Analyzed usage patterns to fine-tune multimodal models, directly optimizing inference latency and user experience.
+Product Engineering InternSep 2024 – Jan 2025
+WeCook Pune
+• Led product reporting initiatives, building automated dashboards that boostedvendor data visibility by 35%.
+• Analyzed user journey data to identify and fix bottlenecks, driving a20% increase in app engagement.
+• Collaborated with vendors and engineering teams to streamline onboarding, improving speed by25%.
+• Managed the deployment of key features for500+ daily users, ensuring seamless adoption and feedback loops.
+Projects
+Aumana.in — Mental Wellness & Travel Agent|Live Product Link
+• End-to-End Product Ownership: Ideated, developed, and deployed a full-stack AI platform, managing the entire
+product lifecyclefrom MVP to live release.
+• Designed and launched auser-centricdark glassmorphic UI, achieving a25% increase in engagementvia iterative
+UX optimizations.
+• Integrated real-time data sources (hotels, maps) and utilized tool calling to deliver personalized plans, validating
+features with50+ beta users.
+Velome.travel — AI RAG Chatbot|Live Site Link Freelance
+• Optimized the user purchase flow for a global eSIM platform by adding automated troubleshooting, reducing
+checkout drop-offs by 15%.
+• Built and integrated aRAG pipelinedirectly into the live website to answer customer queries instantly, significantly
+improvingactivation rates.
+Achievements
+Campaign Execution: Spearheaded anti-ragging campaigns, creating awareness materials that increased campus safety
+engagement by 30%.
+Competitions: Secured 1st Runner-up at SCROLLS 2024 National Technical Paper Competition; Won CodeMaze 2022.
+Leadership: Led cross-functional teams for technical society events, managing logistics and stakeholder communication for
+large-scale initiatives.

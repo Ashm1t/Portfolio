@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COSMICO | Ashmit Pandey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/nasalization" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #000000;
+      --text: #e0e0e0;
+      --text-bright: #ffffff;
+      --muted: #777777;
+      --accent: #c0c0c0;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    #starfield {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: transparent;
+      transition: background 0.3s, backdrop-filter 0.3s;
+    }
+
+    nav.scrolled {
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Nasalization', 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-bright);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-family: 'Space Mono', monospace;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-bright);
+    }
+
+    .nav-links .social-icon {
+      font-size: 1.2rem;
+    }
+
+    /* Main Content */
+    main {
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    main a,
+    main button {
+      pointer-events: auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+      background: url('/bg.png') center center / cover no-repeat;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(3px);
+      z-index: -1;
+    }
+
+    /* Fog fade at bottom of hero */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: linear-gradient(to bottom, transparent 0%, #000000 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-family: 'Nasalization', 'Space Mono', monospace;
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 0.15em;
+      color: var(--text-bright);
+      text-shadow: 0 0 60px rgba(255, 255, 255, 0.3);
+      background: linear-gradient(180deg, #ffffff 0%, #a0a0a0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .subtitle {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.25em;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 450px;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: transparent;
+      color: var(--text-bright);
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 2px solid var(--accent);
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      pointer-events: auto;
+    }
+
+    .btn:hover {
+      background: var(--text-bright);
+      color: var(--bg);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Social Icons Bar */
+    .social-bar {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      pointer-events: auto;
+    }
+
+    .social-bar a {
+      color: var(--muted);
+      font-size: 1.5rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .social-bar a:hover {
+      color: var(--text-bright);
+      transform: translateY(-2px);
+    }
+
+    /* Notice Board - 2 Column Grid */
+    .notice-board {
+      padding: 4rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+      pointer-events: auto;
+    }
+
+    .section-title {
+      font-family: 'Nasalization', 'Space Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: rgba(20, 20, 20, 0.7);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      backdrop-filter: blur(5px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card.featured,
+    .card.landscape {
+      grid-column: span 2;
+      background: rgba(40, 40, 40, 0.6);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .card h3 {
+      font-family: 'Nasalization', 'Space Mono', monospace;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-bright);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .card .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      padding: 0.2rem 0.6rem;
+      font-size: 0.65rem;
+      font-family: 'Space Mono', monospace;
+      margin-right: 0.4rem;
+      margin-top: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card .placeholder-img {
+      width: 100%;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-family: 'Space Mono', monospace;
+      border: 1px dashed var(--border);
+    }
+
+    .card .placeholder-gif {
+      width: 100%;
+      height: 120px;
+      background: rgba(255, 255, 255, 0.02);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-family: 'Space Mono', monospace;
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .footer-social a {
+      color: var(--muted);
+      font-size: 1.2rem;
+      transition: color 0.2s;
+    }
+
+    .footer-social a:hover {
+      color: var(--text-bright);
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-family: 'Space Mono', monospace;
+    }
+
+    @media (max-width: 768px) {
+      .board-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card.featured {
+        grid-column: span 1;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .social-bar {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="starfield"></canvas>
+
+  <nav>
+    <a href="/" class="logo">COSMICO</a>
+    <ul class="nav-links">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="subtitle">ASHMIT PANDEY</div>
+      <h1>COSMICO</h1>
+      <p>AI Engineer. Building autonomous systems. Agentic AI, RAG pipelines, and practical intelligence.</p>
+      <a href="/Resume.pdf" class="btn" download>Download Resume</a>
+      <div class="social-bar">
+        <a href="https://github.com/Ashm1t" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/ashmitp" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="https://steamcommunity.com/id/itsCOSMICO" title="Steam"><i class="fab fa-steam"></i></a>
+        <a href="https://twitter.com/@ashmitpandey123" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="mailto:ashmit44944@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </section>
+
+    <!-- AI & Product Engineering -->
+    <section class="notice-board">
+      <h2 class="section-title">// AI & Product Engineering</h2>
+      <div class="board-grid">
+
+        <div class="card featured">
+          <h3>Generative AI Engineer @ G-Net Solutions</h3>
+          <p>Architected RAG pipelines handling 500+ daily requests. Drove 15% growth in DAU. Fine-tuned multimodal
+            models.</p>
+          <span class="tag">Python</span>
+          <span class="tag">LangChain</span>
+          <span class="tag">RAG</span>
+          <span class="tag">PyTorch</span>
+        </div>
+
+        <div class="card">
+          <video autoplay muted loop playsinline style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
+            <source src="/Velome RAG agent Chatbot.mp4" type="video/mp4">
+          </video>
+          <h3>Velome Assistant</h3>
+          <p>Production RAG chatbot for global eSIM. Reduced drop-offs by 15%.</p>
+          <span class="tag">Freelance</span>
+          <span class="tag">RAG</span>
+        </div>
+
+        <div class="card">
+          <video autoplay muted loop playsinline style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
+            <source src="/Applicatin.mp4" type="video/mp4">
+          </video>
+          <h3>Velo UI Design</h3>
+          <p>Vertical interface design for the Velome AI Assistant companion app.</p>
+          <span class="tag">UI/UX</span>
+          <span class="tag">Motion</span>
+        </div>
+
+        <div class="card landscape">
+          <video autoplay muted loop playsinline style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
+            <source src="/MANA WEBSITE.mp4" type="video/mp4">
+          </video>
+          <h3>Aumana.in (RAG Engine)</h3>
+          <p>Architected a production-level RAG chatbot for a luxury travel startup. Implemented advanced prompt
+            engineering and fine-tuned LLM parameters to deliver hyper-personalized itineraries.</p>
+          <span class="tag">AI Strategy</span>
+          <span class="tag">RAG</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Design & Motion Portfolio -->
+    <section class="notice-board">
+      <h2 class="section-title">// Design & Motion</h2>
+      <div class="board-grid">
+
+        <div class="card landscape">
+          <img src="/GDSC HOMEPAGE Redesign.png" alt="GDSC Homepage Redesign"
+            style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
+          <h3>GDSC Homepage Redesign</h3>
+          <p>Website design for Google Developer Student Clubs chapter.</p>
+          <span class="tag">UI/UX</span>
+          <span class="tag">Figma</span>
+        </div>
+
+        <div class="card landscape">
+          <img src="/Horizon Website Design.gif" alt="Horizon Society Website"
+            style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
+          <h3>Horizon Society Website</h3>
+          <p>Animated design for college tech society.</p>
+          <span class="tag">Web Design</span>
+        </div>
+
+        <div class="card">
+          <img src="/bixy.gif" alt="Bixy OS Splash Screen"
+            style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
+          <h3>Bixy OS Splash</h3>
+          <p>Custom boot animation for personal OS project.</p>
+          <span class="tag">Motion</span>
+        </div>
+
+        <div class="card">
+          <img src="/kiran 3 .png" alt="Event Poster" style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
+          <h3>Event Poster</h3>
+          <p>Photoshop design for a college event.</p>
+          <span class="tag">Photoshop</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Creative & Traditional Art -->
+    <section class="notice-board">
+      <h2 class="section-title">// Creative & Traditional Art</h2>
+      <div class="board-grid">
+
+        <div class="card">
+          <img src="/joke.jpeg" alt="The Joker Sketch" style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
+          <h3>The Clown Prince</h3>
+          <p>Traditional sketch exploring chaotic detail.</p>
+          <span class="tag">Sketch</span>
+        </div>
+
+
+
+        <div class="card">
+          <img src="/gurren.gif" alt="Gurren Lagann" style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
+          <h3>Gurren Lagann</h3>
+          <p>Personal inspiration & aesthetic.</p>
+          <span class="tag">Anime</span>
+        </div>
+
+        <div class="card">
+          <h3>Elden Ring</h3>
+          <p>Cosmic horror meets open world exploration.</p>
+          <span class="tag">Gaming</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Persona & Skills -->
+    <section class="notice-board">
+      <h2 class="section-title">// Persona & Skills</h2>
+      <div class="board-grid">
+
+        <div class="card featured">
+          <h3>The Architect</h3>
+          <p>I specialize in Agentic AI applications and consulting. Born in Lucknow, raised on logic. I view
+            programming as the ultimate shortcut for problem-solving.</p>
+        </div>
+
+        <div class="card">
+          <h3>Skills & Tech</h3>
+          <div class="skills-cloud">
+            <span class="tag">Python</span> <span class="tag">TS/JS</span> <span class="tag">RAG</span> <span
+              class="tag">LLMs</span> <span class="tag">LangChain</span> <span class="tag">Docker</span> <span
+              class="tag">PyTorch</span> <span class="tag">FastAPI</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Philosophy</h3>
+          <p>Thinking in systems makes everything solvable. Building agents that reason, not just process.</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-social">
+      <a href="https://github.com/Ashm1t" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://linkedin.com/in/ashmitp" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="https://steamcommunity.com/id/itsCOSMICO" title="Steam"><i class="fab fa-steam"></i></a>
+      <a href="https://twitter.com/@ashmitpandey123" title="Twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+    <p>© 2026 COSMICO // Ashmit Pandey</p>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
