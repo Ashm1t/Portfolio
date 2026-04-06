@@ -1,551 +1,305 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/vite.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>COSMICO | Ashmit Pandey</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap"
-    rel="stylesheet">
-  <link href="https://fonts.cdnfonts.com/css/nasalization" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --bg: #000000;
-      --text: #e0e0e0;
-      --text-bright: #ffffff;
-      --muted: #777777;
-      --accent: #c0c0c0;
-      --border: rgba(255, 255, 255, 0.12);
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    #starfield {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-    }
-
-    /* Navigation */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: 1.5rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 100;
-      background: transparent;
-      transition: background 0.3s, backdrop-filter 0.3s;
-    }
-
-    nav.scrolled {
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .logo {
-      font-family: 'Nasalization', 'Space Mono', monospace;
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--text-bright);
-      text-decoration: none;
-      letter-spacing: 0.1em;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-family: 'Space Mono', monospace;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--text-bright);
-    }
-
-    .nav-links .social-icon {
-      font-size: 1.2rem;
-    }
-
-    /* Main Content */
-    main {
-      position: relative;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    main a,
-    main button {
-      pointer-events: auto;
-    }
-
-    /* Hero Section */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 6rem 2rem;
-      text-align: center;
-      position: relative;
-    }
-
-
-
-    /* Fog fade at bottom of hero */
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 200px;
-      background: linear-gradient(to bottom, transparent 0%, #000000 100%);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .hero h1 {
-      font-family: 'Nasalization', 'Space Mono', monospace;
-      font-size: clamp(3rem, 8vw, 5rem);
-      font-weight: 700;
-      margin-bottom: 1rem;
-      letter-spacing: 0.15em;
-      color: var(--text-bright);
-      text-shadow: 0 0 60px rgba(255, 255, 255, 0.3);
-      background: linear-gradient(180deg, #ffffff 0%, #a0a0a0 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero .subtitle {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.85rem;
-      color: var(--muted);
-      letter-spacing: 0.25em;
-      margin-bottom: 0.5rem;
-      text-transform: uppercase;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 450px;
-      margin-bottom: 2rem;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 1rem 2.5rem;
-      background: transparent;
-      color: var(--text-bright);
-      text-decoration: none;
-      font-family: 'Space Mono', monospace;
-      font-weight: 700;
-      font-size: 0.85rem;
-      border: 2px solid var(--accent);
-      cursor: pointer;
-      transition: all 0.3s;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      pointer-events: auto;
-    }
-
-    .btn:hover {
-      background: var(--text-bright);
-      color: var(--bg);
-      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
-    }
-
-    /* Social Icons Bar */
-    .social-bar {
-      display: flex;
-      gap: 1.5rem;
-      margin-top: 2rem;
-      pointer-events: auto;
-    }
-
-    .social-bar a {
-      color: var(--muted);
-      font-size: 1.5rem;
-      transition: color 0.2s, transform 0.2s;
-    }
-
-    .social-bar a:hover {
-      color: var(--text-bright);
-      transform: translateY(-2px);
-    }
-
-    /* Notice Board - 2 Column Grid */
-    .notice-board {
-      padding: 4rem 2rem;
-      max-width: 900px;
-      margin: 0 auto;
-      pointer-events: auto;
-    }
-
-    .section-title {
-      font-family: 'Nasalization', 'Space Mono', monospace;
-      font-size: 0.85rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      margin-bottom: 2rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .board-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-    }
-
-    .card {
-      background: rgba(20, 20, 20, 0.7);
-      border: 1px solid var(--border);
-      padding: 1.25rem;
-      backdrop-filter: blur(5px);
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .card.featured,
-    .card.landscape {
-      grid-column: span 2;
-      background: rgba(40, 40, 40, 0.6);
-      border-color: rgba(255, 255, 255, 0.15);
-    }
-
-    .card h3 {
-      font-family: 'Nasalization', 'Space Mono', monospace;
-      font-size: 0.85rem;
-      margin-bottom: 0.5rem;
-      color: var(--text-bright);
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .card .tag {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      padding: 0.2rem 0.6rem;
-      font-size: 0.65rem;
-      font-family: 'Space Mono', monospace;
-      margin-right: 0.4rem;
-      margin-top: 0.75rem;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .card .placeholder-img {
-      width: 100%;
-      height: 100px;
-      background: rgba(255, 255, 255, 0.03);
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.7rem;
-      font-family: 'Space Mono', monospace;
-      border: 1px dashed var(--border);
-    }
-
-    .card .placeholder-gif {
-      width: 100%;
-      height: 120px;
-      background: rgba(255, 255, 255, 0.02);
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.7rem;
-      font-family: 'Space Mono', monospace;
-      border: 1px dashed rgba(255, 255, 255, 0.15);
-    }
-
-    /* Footer */
-    footer {
-      padding: 3rem 2rem;
-      text-align: center;
-      border-top: 1px solid var(--border);
-      position: relative;
-      z-index: 1;
-      pointer-events: auto;
-    }
-
-    .footer-social {
-      display: flex;
-      gap: 1.5rem;
-      justify-content: center;
-      margin-bottom: 1rem;
-    }
-
-    .footer-social a {
-      color: var(--muted);
-      font-size: 1.2rem;
-      transition: color 0.2s;
-    }
-
-    .footer-social a:hover {
-      color: var(--text-bright);
-    }
-
-    footer p {
-      color: var(--muted);
-      font-size: 0.75rem;
-      font-family: 'Space Mono', monospace;
-    }
-
-    @media (max-width: 768px) {
-      .board-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .card.featured {
-        grid-column: span 1;
-      }
-
-      .nav-links {
-        gap: 1rem;
-      }
-
-      .social-bar {
-        gap: 1rem;
-      }
-    }
-  </style>
 </head>
-
-<body>
+<body class="page-home">
   <canvas id="starfield"></canvas>
 
-  <nav>
-    <a href="/" class="logo">COSMICO</a>
-    <ul class="nav-links">
-      <li><a href="/" class="active">Home</a></li>
-      <li><a href="/blog.html">Blog</a></li>
-    </ul>
+  <nav id="topnav" class="site-nav">
+    <div class="nav-shell">
+      <a href="/" class="logo"><span class="logo-mark">*</span> COSMICO</a>
+      <ul class="nav-links">
+        <li><a href="/" class="active" data-annotation="underline">Home</a></li>
+        <li><a href="/blog.html">Blog</a></li>
+      </ul>
+    </div>
   </nav>
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="subtitle">ASHMIT PANDEY</div>
-      <h1>COSMICO</h1>
-      <p>AI Engineer. Building autonomous systems. Agentic AI, RAG pipelines, and practical intelligence.</p>
-      <a href="/Resume.pdf" class="btn" download>Download Resume</a>
-      <div class="social-bar">
-        <a href="https://github.com/Ashm1t" title="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://linkedin.com/in/ashmitp" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        <a href="https://steamcommunity.com/id/itsCOSMICO" title="Steam"><i class="fab fa-steam"></i></a>
-        <a href="https://twitter.com/@ashmitpandey123" title="Twitter"><i class="fab fa-twitter"></i></a>
-        <a href="mailto:ashmit44944@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-      </div>
-    </section>
+    <div class="page-shell">
+      <section class="hero">
+        <div class="hero-layout">
+          <article class="hero-card hero-free">
+            <span class="hero-kicker" data-annotation="circle">Ashmit Pandey</span>
+            <h1 class="hero-title-inline">Introducing the Beacon Of Cope</h1>
+            <p>
+              Full-stack and GenAI engineer building production assistants, RAG pipelines, APIs, and product surfaces that feel intentional instead of prefab.
+            </p>
+            <div class="hero-icon-row">
+              <a href="https://github.com/Ashm1t" class="hero-icon-link" aria-label="GitHub">
+                <img src="/ICONS/GI.png" alt="GitHub placeholder icon" />
+                <span>GitHub</span>
+              </a>
+              <a href="https://linkedin.com/in/ashmitp" class="hero-icon-link" aria-label="LinkedIn">
+                <img src="/ICONS/IN.png" alt="LinkedIn placeholder icon" />
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://steamcommunity.com/id/itsCOSMICO" class="hero-icon-link" aria-label="Steam">
+                <img src="/ICONS/ST.png" alt="Steam placeholder icon" />
+                <span>Steam</span>
+              </a>
+            </div>
+            <div class="hero-actions">
+              <a href="/Rezumuh.pdf" class="btn" data-rough download>Download Resume</a>
+              <a href="#work" class="btn btn-muted" data-rough data-rough-tone="soft">Work</a>
+              <a href="#identity" class="btn btn-muted" data-rough data-rough-tone="soft">Identity</a>
+            </div>
+            <div class="social-bar">
+              <a href="mailto:ashmit44944@gmail.com">Mail</a>
+            </div>
+          </article>
 
-    <!-- AI & Product Engineering -->
-    <section class="notice-board">
-      <h2 class="section-title">// AI & Product Engineering</h2>
-      <div class="board-grid">
-
-        <div class="card featured">
-          <h3>Generative AI Engineer @ G-Net Solutions</h3>
-          <p>Architected RAG pipelines handling 500+ daily requests. Drove 15% growth in DAU. Fine-tuned multimodal
-            models.</p>
-          <span class="tag">Python</span>
-          <span class="tag">LangChain</span>
-          <span class="tag">RAG</span>
-          <span class="tag">PyTorch</span>
+          <aside class="hero-note" data-rough data-rough-tone="soft">
+            <span class="note-label" data-annotation="box">Current Orbit</span>
+            <ul class="note-list">
+              <li>Currently at Acapulco AI Services, building agentic solutions, intelligent systems, and egoistical agents that might refuse to work for you.</li>
+              <li>Playing Fallout New Vegas because Steam sales continue to make excellent financial decisions on my behalf.</li>
+              <li>Contemplating whether I should abandon the entire tech field and start making Astrum-esque videos over Videogame gameplays?</li>
+            </ul>
+          </aside>
         </div>
+      </section>
 
-        <div class="card">
-          <video autoplay muted loop playsinline style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
-            <source src="/Velome RAG agent Chatbot.mp4" type="video/mp4">
-          </video>
-          <h3>Velome Assistant</h3>
-          <p>Production RAG chatbot for global eSIM. Reduced drop-offs by 15%.</p>
-          <span class="tag">Freelance</span>
-          <span class="tag">RAG</span>
-        </div>
-
-        <div class="card">
-          <video autoplay muted loop playsinline style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
-            <source src="/Applicatin.mp4" type="video/mp4">
-          </video>
-          <h3>Velo UI Design</h3>
-          <p>Vertical interface design for the Velome AI Assistant companion app.</p>
-          <span class="tag">UI/UX</span>
-          <span class="tag">Motion</span>
-        </div>
-
-        <div class="card landscape">
-          <video autoplay muted loop playsinline style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
-            <source src="/MANA WEBSITE.mp4" type="video/mp4">
-          </video>
-          <h3>Aumana.in (RAG Engine)</h3>
-          <p>Architected a production-level RAG chatbot for a luxury travel startup. Implemented advanced prompt
-            engineering and fine-tuned LLM parameters to deliver hyper-personalized itineraries.</p>
-          <span class="tag">AI Strategy</span>
-          <span class="tag">RAG</span>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Design & Motion Portfolio -->
-    <section class="notice-board">
-      <h2 class="section-title">// Design & Motion</h2>
-      <div class="board-grid">
-
-        <div class="card landscape">
-          <img src="/GDSC HOMEPAGE Redesign.png" alt="GDSC Homepage Redesign"
-            style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
-          <h3>GDSC Homepage Redesign</h3>
-          <p>Website design for Google Developer Student Clubs chapter.</p>
-          <span class="tag">UI/UX</span>
-          <span class="tag">Figma</span>
-        </div>
-
-        <div class="card landscape">
-          <img src="/Horizon Website Design.gif" alt="Horizon Society Website"
-            style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
-          <h3>Horizon Society Website</h3>
-          <p>Animated design for college tech society.</p>
-          <span class="tag">Web Design</span>
-        </div>
-
-        <div class="card">
-          <img src="/bixy.gif" alt="Bixy OS Splash Screen"
-            style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
-          <h3>Bixy OS Splash</h3>
-          <p>Custom boot animation for personal OS project.</p>
-          <span class="tag">Motion</span>
-        </div>
-
-        <div class="card">
-          <img src="/kiran 3 .png" alt="Event Poster" style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
-          <h3>Event Poster</h3>
-          <p>Photoshop design for a college event.</p>
-          <span class="tag">Photoshop</span>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Creative & Traditional Art -->
-    <section class="notice-board">
-      <h2 class="section-title">// Creative & Traditional Art</h2>
-      <div class="board-grid">
-
-        <div class="card">
-          <img src="/joke.jpeg" alt="The Joker Sketch" style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
-          <h3>The Clown Prince</h3>
-          <p>Traditional sketch exploring chaotic detail.</p>
-          <span class="tag">Sketch</span>
-        </div>
-
-
-
-        <div class="card">
-          <img src="/gurren.gif" alt="Gurren Lagann" style="width:100%; border-radius: 4px; margin-bottom: 0.75rem;">
-          <h3>Gurren Lagann</h3>
-          <p>Personal inspiration & aesthetic.</p>
-          <span class="tag">Anime</span>
-        </div>
-
-        <div class="card">
-          <h3>Elden Ring</h3>
-          <p>Cosmic horror meets open world exploration.</p>
-          <span class="tag">Gaming</span>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Persona & Skills -->
-    <section class="notice-board">
-      <h2 class="section-title">// Persona & Skills</h2>
-      <div class="board-grid">
-
-        <div class="card featured">
-          <h3>The Architect</h3>
-          <p>I specialize in Agentic AI applications and consulting. Born in Lucknow, raised on logic. I view
-            programming as the ultimate shortcut for problem-solving.</p>
-        </div>
-
-        <div class="card">
-          <h3>Skills & Tech</h3>
-          <div class="skills-cloud">
-            <span class="tag">Python</span> <span class="tag">TS/JS</span> <span class="tag">RAG</span> <span
-              class="tag">LLMs</span> <span class="tag">LangChain</span> <span class="tag">Docker</span> <span
-              class="tag">PyTorch</span> <span class="tag">FastAPI</span>
+      <details id="work" class="section work-panel" open data-rough>
+        <summary class="work-summary">
+          <div>
+            <h2 class="section-title" data-annotation="underline">Work</h2>
+            <p class="section-caption">proof, projects, skills, and actual shipping history</p>
           </div>
+          <span class="work-state">Collapse / expand</span>
+        </summary>
+
+        <div class="work-content">
+          <div class="work-columns">
+            <article class="card" data-rough>
+              <span class="eyebrow">Experience</span>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-head">
+                    <h3>Fullstack Gen AI</h3>
+                    <span class="timeline-date">Jan 2026 - Present</span>
+                  </div>
+                  <p class="timeline-place">Acapulco AI Services / Remote</p>
+                  <ul class="bullet-list">
+                    <li>Built Python and Flask agent backends with retrieval pipelines using LangChain and ChromaDB for multiple clients.</li>
+                    <li>Shipped production features for a Flutter mobile app backed by PostgreSQL, serving 100+ daily users.</li>
+                    <li>Set up GitHub Actions CI/CD and release workflows that cut deployment cycle time by roughly 40%.</li>
+                    <li>Used deployment analytics to resolve regressions and improve engagement by 20%.</li>
+                  </ul>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-head">
+                    <h3>Fullstack Software Engineer</h3>
+                    <span class="timeline-date">Apr 2025 - Jan 2026</span>
+                  </div>
+                  <p class="timeline-place">G-Net Solutions / Bangalore</p>
+                  <ul class="bullet-list">
+                    <li>Built end-to-end web features using Node.js, Python, Flask, and React.</li>
+                    <li>Worked on a production RAG assistant handling 500+ daily requests.</li>
+                    <li>Designed REST APIs with PostgreSQL and MongoDB backends and supported Docker-based deployments.</li>
+                    <li>Balanced shipping velocity with uptime and user-facing reliability.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-rough>
+              <span class="eyebrow">Skills</span>
+              <h3>Current stack and muscle memory</h3>
+              <div class="skill-columns">
+                <div>
+                  <p class="stack-label">Languages</p>
+                  <div class="card-meta">
+                    <span class="tag" data-rough data-rough-tone="soft">Python</span>
+                    <span class="tag" data-rough data-rough-tone="soft">JavaScript</span>
+                    <span class="tag" data-rough data-rough-tone="soft">TypeScript</span>
+                    <span class="tag" data-rough data-rough-tone="soft">SQL</span>
+                    <span class="tag" data-rough data-rough-tone="soft">HTML/CSS</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="stack-label">Frameworks</p>
+                  <div class="card-meta">
+                    <span class="tag" data-rough data-rough-tone="soft">React</span>
+                    <span class="tag" data-rough data-rough-tone="soft">Flask</span>
+                    <span class="tag" data-rough data-rough-tone="soft">Flutter</span>
+                    <span class="tag" data-rough data-rough-tone="soft">Vercel AI SDK</span>
+                    <span class="tag" data-rough data-rough-tone="soft">TensorFlow</span>
+                    <span class="tag" data-rough data-rough-tone="soft">Torch</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="stack-label">AI and backend</p>
+                  <div class="card-meta">
+                    <span class="tag" data-rough data-rough-tone="soft">RAG Pipelines</span>
+                    <span class="tag" data-rough data-rough-tone="soft">LangChain</span>
+                    <span class="tag" data-rough data-rough-tone="soft">ChromaDB</span>
+                    <span class="tag" data-rough data-rough-tone="soft">FAISS</span>
+                    <span class="tag" data-rough data-rough-tone="soft">PostgreSQL</span>
+                    <span class="tag" data-rough data-rough-tone="soft">MongoDB</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="stack-label">Infra and workflow</p>
+                  <div class="card-meta">
+                    <span class="tag" data-rough data-rough-tone="soft">Docker</span>
+                    <span class="tag" data-rough data-rough-tone="soft">GitHub Actions</span>
+                    <span class="tag" data-rough data-rough-tone="soft">AWS EC2</span>
+                    <span class="tag" data-rough data-rough-tone="soft">Nginx</span>
+                    <span class="tag" data-rough data-rough-tone="soft">Linux</span>
+                    <span class="tag" data-rough data-rough-tone="soft">Supabase</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="work-columns">
+            <article class="card" data-rough>
+              <span class="eyebrow">Projects</span>
+              <div class="project-stack">
+                <div class="project-block">
+                  <h3>Aumana.in</h3>
+                  <p>Architected a full-stack platform with a React frontend and PostgreSQL on Supabase, plus an admin panel for real-time content operations and clean Vercel deployment flows.</p>
+                </div>
+                <div class="project-block">
+                  <h3>Libra</h3>
+                  <p>Built a modular document platform with an LLM-driven editing agent, Node and Express services, Dockerized microservices, AWS EC2 hosting, and retrieval-based template matching.</p>
+                </div>
+                <div class="project-block">
+                  <h3>Velome.travel</h3>
+                  <p>Integrated a customer-facing RAG assistant directly into a live eSIM flow, reducing checkout drop-off and improving activation quality.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-rough>
+              <span class="eyebrow">Research & Wins</span>
+              <div class="project-stack">
+                <div class="project-block">
+                  <h3>Reinforcement Learning in Third-Person Environments</h3>
+                  <p>Published research on training game agents with Q-learning, sensorimotor loops, and vision-heavy decision systems.</p>
+                </div>
+                <div class="project-block">
+                  <h3>Competition & leadership</h3>
+                  <p>1st Runner-up at SCROLLS 2024, CodeMaze 2022 winner, and led technical-society event teams across logistics and coordination.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <article class="section-card" data-rough data-rough-tone="soft">
+            <div class="section-header">
+              <h3 class="section-title">Proof Board</h3>
+              <p class="section-caption">only what still belongs on the wall</p>
+            </div>
+            <div class="proof-grid">
+              <article class="card" data-rough>
+                <div class="media-frame" data-rough data-rough-tone="soft">
+                  <img src="/agent-preview.png" alt="Agent preview" />
+                </div>
+                <h3>Agent Preview</h3>
+                <p>A visual proof slice for the assistant work now represented by the updated resume.</p>
+              </article>
+
+              <article class="card" data-rough>
+                <div class="media-frame" data-rough data-rough-tone="soft">
+                  <video autoplay muted loop playsinline>
+                    <source src="/Velome RAG agent Chatbot.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <h3>Velome RAG Assistant</h3>
+                <p>Live chatbot proof for the eSIM support and conversion workflow.</p>
+              </article>
+
+              <article class="card" data-rough>
+                <div class="media-frame" data-rough data-rough-tone="soft">
+                  <video autoplay muted loop playsinline>
+                    <source src="/MANA WEBSITE.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <h3>Aumana Product Demo</h3>
+                <p>Full-stack AI product proof with real personalization and deployment rigor behind it.</p>
+              </article>
+
+              <article class="card" data-rough>
+                <div class="media-frame" data-rough data-rough-tone="soft">
+                  <img src="/GDSC HOMEPAGE Redesign.png" alt="GDSC Homepage Redesign" />
+                </div>
+                <h3>GDSC Redesign</h3>
+                <p>One of the remaining visual proof pieces still worth keeping in the stack.</p>
+              </article>
+
+              <article class="card" data-rough>
+                <div class="media-frame" data-rough data-rough-tone="soft">
+                  <img src="/Horizon Website Design.gif" alt="Horizon Website Design" />
+                </div>
+                <h3>Horizon Website Motion</h3>
+                <p>Animated interface study that still supports the current visual narrative.</p>
+              </article>
+            </div>
+          </article>
+        </div>
+      </details>
+
+      <section id="identity" class="section identity-section">
+        <div class="section-header">
+          <h2 class="section-title" data-annotation="underline">Identity</h2>
+          <p class="section-caption">placeholder pass built around House M.D.</p>
         </div>
 
-        <div class="card">
-          <h3>Philosophy</h3>
-          <p>Thinking in systems makes everything solvable. Building agents that reason, not just process.</p>
-        </div>
+        <div class="identity-grid">
+          <article class="card identity-lead" data-rough>
+            <span class="eyebrow">Placeholder Persona</span>
+            <h3>Gregory House as the emotional blueprint</h3>
+            <p>This section is intentionally placeholder content so we can judge layout and tone first. For now, imagine the entire identity chapter orbiting House M.D.: abrasive honesty, ruthless pattern recognition, a distrust of polish, and an obsession with being right for the right reasons.</p>
+            <p>The visual idea is that identity does not feel like a resume add-on. It feels like a case file, a favorite-media wall, and a personal philosophy notebook colliding in one place.</p>
+          </article>
 
-      </div>
-    </section>
+          <article class="card" data-rough>
+            <span class="eyebrow">What he likes</span>
+            <ul class="bullet-list">
+              <li>Impossible cases, piano at odd hours, motorcycles, and solving puzzles nobody else notices.</li>
+              <li>People who can keep up intellectually, even if they annoy him.</li>
+              <li>Work that rewards deduction more than ceremony.</li>
+            </ul>
+          </article>
+
+          <article class="card" data-rough>
+            <span class="eyebrow">Favorite media placeholder</span>
+            <ul class="bullet-list">
+              <li><strong>House M.D.</strong> for diagnostic tension and anti-sentimental dialogue.</li>
+              <li>Classic rock on low speakers while thinking through a problem.</li>
+              <li>Mystery structures where the fun is watching the logic tighten.</li>
+            </ul>
+          </article>
+
+          <article class="card" data-rough>
+            <span class="eyebrow">Outlook</span>
+            <p>The placeholder outlook is sharp, skeptical, and evidence-first. The room can be messy, the methods can be unconventional, but the answer has to survive scrutiny.</p>
+            <p>If this section later becomes your real identity pass, we can swap House out and keep the same visual cadence: likes, obsessions, media, worldview, and a few personal contradictions.</p>
+          </article>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer>
-    <div class="footer-social">
-      <a href="https://github.com/Ashm1t" title="GitHub"><i class="fab fa-github"></i></a>
-      <a href="https://linkedin.com/in/ashmitp" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-      <a href="https://steamcommunity.com/id/itsCOSMICO" title="Steam"><i class="fab fa-steam"></i></a>
-      <a href="https://twitter.com/@ashmitpandey123" title="Twitter"><i class="fab fa-twitter"></i></a>
+    <div class="footer-inner" data-rough data-rough-tone="soft">
+      <div class="footer-social">
+        <a href="https://github.com/Ashm1t">GitHub</a>
+        <a href="https://linkedin.com/in/ashmitp">LinkedIn</a>
+        <a href="https://twitter.com/@ashmitpandey123">Twitter</a>
+      </div>
+      <p class="footer-copy">Copyright 2026 COSMICO / Ashmit Pandey</p>
     </div>
-    <p>© 2026 COSMICO // Ashmit Pandey</p>
   </footer>
 
   <script type="module" src="/src/main.ts"></script>
 </body>
-
 </html>
