@@ -1,290 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Blog | Ashmit Pandey</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.cdnfonts.com/css/nasalization" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg: #000000;
-            --text: #e8e8e8;
-            --muted: #777777;
-            --accent: #ffffff;
-            --accent2: #cccccc;
-            --border: rgba(255, 255, 255, 0.12);
-        }
-
-        body {
-            font-family: 'Lora', Georgia, serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.8;
-            font-size: 18px;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 100;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .logo {
-            font-family: 'Nasalization', 'Space Mono', monospace;
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: #ffffff;
-            text-decoration: none;
-            letter-spacing: 0.1em;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--muted);
-            text-decoration: none;
-            font-family: 'Space Mono', monospace;
-            font-size: 0.9rem;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: #ffffff;
-        }
-
-        /* Main Content */
-        main {
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 6rem 1.5rem 3rem 1.5rem;
-        }
-
-        .page-header {
-            margin-bottom: 3rem;
-        }
-
-        .page-header h1 {
-            font-family: 'Nasalization', 'Space Mono', monospace;
-            font-size: 2rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            letter-spacing: 0.05em;
-        }
-
-        .page-header p {
-            color: var(--muted);
-            font-size: 1rem;
-        }
-
-        /* Post List */
-        .post-list {
-            list-style: none;
-        }
-
-        .post-item {
-            padding: 1.5rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .post-item:last-child {
-            border-bottom: none;
-        }
-
-        .post-date {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--muted);
-            margin-bottom: 0.25rem;
-        }
-
-        .post-title {
-            font-family: 'Nasalization', 'Space Mono', monospace;
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .post-title a {
-            color: var(--text);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .post-title a:hover {
-            color: var(--accent);
-        }
-
-        .post-excerpt {
-            color: var(--muted);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        .post-tags {
-            margin-top: 0.75rem;
-        }
-
-        .tag {
-            display: inline-block;
-            font-family: 'Space Mono', monospace;
-            font-size: 0.7rem;
-            color: var(--accent);
-            background: rgba(0, 255, 255, 0.1);
-            padding: 0.2rem 0.6rem;
-            margin-right: 0.5rem;
-            border: 1px solid rgba(0, 255, 255, 0.2);
-        }
-
-        /* Footer */
-        footer {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-            text-align: center;
-            border-top: 1px solid var(--border);
-        }
-
-        footer p {
-            color: var(--muted);
-            font-family: 'Space Mono', monospace;
-            font-size: 0.8rem;
-        }
-
-        footer a {
-            color: var(--muted);
-            text-decoration: none;
-            margin: 0 0.5rem;
-            transition: color 0.2s;
-        }
-
-        footer a:hover {
-            color: var(--accent);
-        }
-    </style>
 </head>
-
-<body>
-    <nav>
-        <a href="/" class="logo">COSMICO</a>
-        <ul class="nav-links">
-            <li><a href="/">Home</a></li>
-            <li><a href="/blog.html" class="active">Blog</a></li>
-        </ul>
+<body class="page-blog">
+    <nav id="topnav" class="site-nav">
+        <div class="nav-shell">
+            <a href="/" class="logo"><span class="logo-mark">*</span> COSMICO</a>
+            <ul class="nav-links-plain">
+                <li><a href="/">Home</a></li>
+                <li><a href="/blog.html" class="active" data-annotation="underline">Blog</a></li>
+            </ul>
+        </div>
     </nav>
 
     <main>
-        <header class="page-header">
-            <h1>WRITING</h1>
-            <p>Essays on AI, technology, games, and the occasional existential tangent.</p>
-        </header>
+        <div class="page-shell">
+            <header class="page-header" data-rough>
+                <h1>Writing, but chalked in the margins</h1>
+                <p>Essays on AI, systems, games, and the occasional existential tangent, kept in the same hand-drawn world as the main portfolio.</p>
+            </header>
 
-        <ul class="post-list">
+            <ul class="post-list">
+                <li class="post-item" data-rough>
+                    <div class="post-date">January 2026</div>
+                    <h2 class="post-title"><a href="#">Agentic AI: The Paradigm Shift</a></h2>
+                    <p class="post-excerpt">Why autonomous agents are fundamentally different from traditional AI, and why the real shift is architecture, not just model quality.</p>
+                    <div class="post-tags">
+                        <span class="tag" data-rough data-rough-tone="soft">AI</span>
+                        <span class="tag" data-rough data-rough-tone="soft">Agents</span>
+                    </div>
+                </li>
 
-            <li class="post-item">
-                <div class="post-date">January 2026</div>
-                <h2 class="post-title"><a href="#">Agentic AI: The Paradigm Shift</a></h2>
-                <p class="post-excerpt">Why autonomous agents are fundamentally different from traditional AI, and what
-                    this means for the future of work. The real revolution isn't in the models — it's in the
-                    architecture.</p>
-                <div class="post-tags">
-                    <span class="tag">#ai</span>
-                    <span class="tag">#agents</span>
-                </div>
-            </li>
+                <li class="post-item" data-rough>
+                    <div class="post-date">December 2025</div>
+                    <h2 class="post-title"><a href="#">The Cosmic Scale of Human Ambition</a></h2>
+                    <p class="post-excerpt">On why most anxieties collapse when viewed from a cosmological distance, and how that perspective becomes strangely energizing.</p>
+                    <div class="post-tags">
+                        <span class="tag" data-rough data-rough-tone="soft">Philosophy</span>
+                        <span class="tag" data-rough data-rough-tone="soft">Cosmology</span>
+                    </div>
+                </li>
 
-            <li class="post-item">
-                <div class="post-date">December 2025</div>
-                <h2 class="post-title"><a href="#">The Cosmic Scale of Human Ambition</a></h2>
-                <p class="post-excerpt">On the insignificance of problems when viewed from a cosmological perspective.
-                    When you zoom out far enough, most anxieties dissolve. This isn't nihilism — it's liberation.</p>
-                <div class="post-tags">
-                    <span class="tag">#philosophy</span>
-                    <span class="tag">#cosmology</span>
-                </div>
-            </li>
+                <li class="post-item" data-rough>
+                    <div class="post-date">November 2025</div>
+                    <h2 class="post-title"><a href="#">Elden Ring and Cosmic Horror</a></h2>
+                    <p class="post-excerpt">FromSoftware's outer gods, quiet dread, and why ruined worlds often say more about humanity than polished utopias ever could.</p>
+                    <div class="post-tags">
+                        <span class="tag" data-rough data-rough-tone="soft">Gaming</span>
+                        <span class="tag" data-rough data-rough-tone="soft">Analysis</span>
+                    </div>
+                </li>
 
-            <li class="post-item">
-                <div class="post-date">November 2025</div>
-                <h2 class="post-title"><a href="#">Elden Ring & Cosmic Horror</a></h2>
-                <p class="post-excerpt">FromSoftware's portrayal of outer gods and cosmic indifference. The Lands
-                    Between isn't just a game — it's a meditation on humanity's place in an apathetic universe.</p>
-                <div class="post-tags">
-                    <span class="tag">#gaming</span>
-                    <span class="tag">#analysis</span>
-                </div>
-            </li>
+                <li class="post-item" data-rough>
+                    <div class="post-date">October 2025</div>
+                    <h2 class="post-title"><a href="#">Cyberpunk: Edgerunners, a Chrome Dirge</a></h2>
+                    <p class="post-excerpt">Why Night City works so well as tragedy, and how style becomes the delivery system for emotional collapse.</p>
+                    <div class="post-tags">
+                        <span class="tag" data-rough data-rough-tone="soft">Anime</span>
+                        <span class="tag" data-rough data-rough-tone="soft">Review</span>
+                    </div>
+                </li>
 
-            <li class="post-item">
-                <div class="post-date">October 2025</div>
-                <h2 class="post-title"><a href="#">Cyberpunk: Edgerunners — A Chrome Dirge</a></h2>
-                <p class="post-excerpt">Why Night City is the ultimate setting for a tragedy about humanity and
-                    technology. Studio Trigger created the best video game adaptation by ignoring the game entirely.</p>
-                <div class="post-tags">
-                    <span class="tag">#anime</span>
-                    <span class="tag">#review</span>
-                </div>
-            </li>
+                <li class="post-item" data-rough>
+                    <div class="post-date">September 2025</div>
+                    <h2 class="post-title"><a href="#">Notes on Building RAG Systems</a></h2>
+                    <p class="post-excerpt">Chunking, retrieval, embedding choices, and the small implementation decisions that quietly decide whether a system feels reliable.</p>
+                    <div class="post-tags">
+                        <span class="tag" data-rough data-rough-tone="soft">RAG</span>
+                        <span class="tag" data-rough data-rough-tone="soft">Technical</span>
+                    </div>
+                </li>
 
-            <li class="post-item">
-                <div class="post-date">September 2025</div>
-                <h2 class="post-title"><a href="#">Notes on Building RAG Systems</a></h2>
-                <p class="post-excerpt">Practical lessons from deploying RAG pipelines in production. Chunking
-                    strategies, embedding models, and the surprising importance of prompt engineering.</p>
-                <div class="post-tags">
-                    <span class="tag">#ai</span>
-                    <span class="tag">#technical</span>
-                </div>
-            </li>
-
-            <li class="post-item">
-                <div class="post-date">August 2025</div>
-                <h2 class="post-title"><a href="#">Why Gurren Lagann is Peak</a></h2>
-                <p class="post-excerpt">"Believe in the you that believes in yourself." A defense of earnest maximalism
-                    in an age of ironic detachment. Sometimes the spiral is the point.</p>
-                <div class="post-tags">
-                    <span class="tag">#anime</span>
-                    <span class="tag">#essay</span>
-                </div>
-            </li>
-
-        </ul>
+                <li class="post-item" data-rough>
+                    <div class="post-date">August 2025</div>
+                    <h2 class="post-title"><a href="#">Why Gurren Lagann Is Peak</a></h2>
+                    <p class="post-excerpt">A defense of unembarrassed ambition, spiral energy, and stories that refuse to apologize for believing in scale.</p>
+                    <div class="post-tags">
+                        <span class="tag" data-rough data-rough-tone="soft">Anime</span>
+                        <span class="tag" data-rough data-rough-tone="soft">Essay</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
     </main>
 
     <footer>
-        <p>
-            <a href="https://github.com/Ashm1t">GitHub</a> ·
-            <a href="https://linkedin.com/in/ashmitp">LinkedIn</a> ·
-            <a href="https://twitter.com/@ashmitpandey123">Twitter</a>
-        </p>
-        <p style="margin-top: 0.5rem;">© 2026 Ashmit Pandey</p>
+        <div class="footer-inner" data-rough data-rough-tone="soft">
+            <div class="footer-social">
+                <a href="https://github.com/Ashm1t">GitHub</a>
+                <a href="https://linkedin.com/in/ashmitp">LinkedIn</a>
+                <a href="https://twitter.com/@ashmitpandey123">Twitter</a>
+            </div>
+            <p class="footer-copy">Copyright 2026 Ashmit Pandey</p>
+        </div>
     </footer>
-</body>
 
+    <script type="module" src="/src/main.ts"></script>
+</body>
 </html>

@@ -11,5 +11,9 @@
   "devDependencies": {
     "typescript": "~5.9.3",
     "vite": "^7.2.4"
+  },
+  "dependencies": {
+    "rough-notation": "^0.5.1",
+    "roughjs": "^4.6.6"
   }
 }
