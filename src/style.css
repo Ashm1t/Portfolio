@@ -563,6 +563,25 @@ details[id] {
     color: var(--text);
 }
 
+.quote {
+    font-family: var(--font-note);
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.quote-list li {
+    line-height: 1.5;
+}
+
+.quote-attr {
+    display: inline-block;
+    margin-top: 0.25rem;
+    font-style: normal;
+    font-size: 0.85em;
+    opacity: 0.75;
+}
+
 .work-panel summary {
     list-style: none;
 }
@@ -651,6 +670,34 @@ details[id] {
     list-style: none;
     display: grid;
     gap: 1rem;
+}
+
+.post-empty {
+    padding: 3rem 1.5rem;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+    text-align: center;
+}
+
+.proof-label {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.18rem 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    font-family: var(--font-note);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.post-empty-title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--text);
+    margin: 0;
+    letter-spacing: 0.02em;
 }
 
 .post-item {
