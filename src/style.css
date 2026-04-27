@@ -700,6 +700,89 @@ details[id] {
     letter-spacing: 0.02em;
 }
 
+.proof-grid > .highlight-card {
+    cursor: pointer;
+}
+
+/* ─── Lightbox ─────────────────────────────────────────────── */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.84);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem;
+}
+
+.lightbox[hidden] {
+    display: none;
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.5rem;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 2.2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.2rem 0.5rem;
+    opacity: 0.65;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 101;
+}
+
+.lightbox-close:hover {
+    opacity: 1;
+    transform: rotate(12deg);
+}
+
+.lightbox-content {
+    position: relative;
+    width: min(860px, 100%);
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+    padding: 1.5rem;
+}
+
+.lightbox-media {
+    margin-bottom: 1rem;
+}
+
+.lightbox-media img,
+.lightbox-media video {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 62vh;
+    object-fit: contain;
+}
+
+.lightbox-label {
+    margin-bottom: 0.3rem;
+}
+
+.lightbox-title {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 400;
+    margin: 0.5rem 0 0.45rem;
+    color: var(--text);
+}
+
+.lightbox-desc {
+    color: var(--muted);
+    font-size: 0.97rem;
+    line-height: 1.65;
+}
+
 .post-item {
     padding: 1.2rem 1.25rem;
     text-decoration: none;
